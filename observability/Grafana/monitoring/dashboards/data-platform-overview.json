@@ -1,0 +1,59 @@
+{
+  "dashboard": {
+    "title": "Data Platform - Overview",
+    "tags": ["data-platform", "openmetadata", "airflow"],
+    "timezone": "browser",
+    "panels": [
+      {
+        "title": "OpenMetadata Health",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "probe_success{job=\"openmetadata-health\"}",
+            "legendFormat": "Status"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "thresholds": {
+              "steps": [
+                {"color": "red", "value": 0},
+                {"color": "green", "value": 1}
+              ]
+            }
+          }
+        }
+      },
+      {
+        "title": "Elasticsearch Cluster Status",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "probe_success{job=\"elasticsearch\"}",
+            "legendFormat": "ES Health"
+          }
+        ]
+      },
+      {
+        "title": "Response Time - OpenMetadata",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "probe_duration_seconds{job=\"openmetadata-health\"}",
+            "legendFormat": "Latency"
+          }
+        ]
+      },
+      {
+        "title": "Airflow Health",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "probe_success{job=\"airflow-health\"}",
+            "legendFormat": "Airflow Status"
+          }
+        ]
+      }
+    ]
+  }
+}

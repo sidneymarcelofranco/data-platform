@@ -1,0 +1,46 @@
+# Stack Completa - Orquestrador Principal
+# Este compose referencia os outros composes da stack
+
+version: "3.9"
+
+# Este arquivo serve como documentação da stack completa
+# Para gerenciar, use: .\stack-manager.ps1
+
+# Estrutura:
+# 1. OpenMetadata Stack (Camada A - Governança)
+#    - docker-compose-postgres.yml
+#    - Containers: openmetadata_server, openmetadata_postgresql, openmetadata_elasticsearch
+#    - Ports: 8585, 8586
+#
+# 2. Observability Stack (Camada D - Monitoramento)
+#    - observability/Grafana/monitoring/docker-compose.yml
+#    - Containers: prometheus, grafana, blackbox
+#    - Ports: 9090, 3000, 9115
+#
+# 3. Airflow Stack (Camada B - Orquestração)
+#    - ingestion/docker-compose-airflow.yml
+#    - Containers: airflow_webserver, airflow_scheduler, airflow_postgres
+#    - Ports: 8081
+#
+# 4. Data Quality (Camada C)
+#    - data-quality/great_expectations/
+#    - Integrado via Airflow DAGs
+
+# Network compartilhada:
+networks:
+  data_platform_net:
+    external: true
+    # Criar com: docker network create --driver bridge --subnet 172.20.0.0/16 data_platform_net
+    # Ou executar: .\create-network.ps1
+
+# Volumes OpenMetadata:
+# - openmetadata/volumes/csv
+# - openmetadata/volumes/parquet
+
+# Para subir a stack completa:
+# .\stack-manager.ps1 start
+
+# Para subir componentes individuais:
+# docker-compose -f docker-compose-postgres.yml up -d
+# docker-compose -f observability/Grafana/monitoring/docker-compose.yml up -d
+# docker-compose -f ingestion/docker-compose-airflow.yml up -d

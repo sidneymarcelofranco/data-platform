@@ -1,0 +1,52 @@
+global:
+  scrape_interval: 60s
+
+scrape_configs:
+
+  - job_name: "airflow-health"
+    metrics_path: /probe
+    params:
+      module: [http_2xx]
+    static_configs:
+      - targets:
+        - http://tools.dp.intranet.policiamilitar.sp.gov.br:27018/api/v1/health
+        - http://10.39.52.134:8080/api/v1/health
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - target_label: __address__
+        replacement: blackbox:9115
+
+  # OpenMetadata Server Health
+  - job_name: "openmetadata-health"
+    metrics_path: /probe
+    params:
+      module: [http_2xx]
+    static_configs:
+      - targets:
+        - http://openmetadata_server:8586/healthcheck
+        - http://10.39.52.121:8585/api/v1/health
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - target_label: __address__
+        replacement: blackbox:9115
+
+  # PostgreSQL Exporter (se adicionar)
+  # - job_name: "postgresql"
+  #   static_configs:
+  #     - targets: ["postgres-exporter:9187"]
+
+  # Elasticsearch Metrics
+  - job_name: "elasticsearch"
+    metrics_path: /probe
+    params:
+      module: [http_2xx]
+    static_configs:
+      - targets:
+        - http://openmetadata_elasticsearch:9200/_cluster/health
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - target_label: __address__
+        replacement: blackbox:9115

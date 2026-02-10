@@ -1,0 +1,65 @@
+# .gitignore para Data Platform
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+*.egg-info/
+dist/
+build/
+.venv/
+
+# Airflow
+ingestion/logs/**
+!ingestion/logs/.gitkeep
+ingestion/airflow.db
+ingestion/airflow.cfg
+ingestion/webserver_config.py
+ingestion/.env
+
+# dbt
+ingestion/dbt/target/
+ingestion/dbt/dbt_packages/
+ingestion/dbt/logs/
+ingestion/dbt/.user.yml
+
+# Great Expectations
+data-quality/great_expectations/uncommitted/
+data-quality/great_expectations/.ge_store_backend_id
+
+# Docker
+*.log
+docker-volume/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets
+*.pem
+*.key
+*.env
+!.env.example
+
+# Backups
+*.bak
+*.backup
+*.sql
+
+# Volumes (except examples)
+openmetadata/volumes/csv/**
+!openmetadata/volumes/csv/.gitkeep
+openmetadata/volumes/parquet/**
+!openmetadata/volumes/parquet/.gitkeep
