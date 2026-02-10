@@ -63,3 +63,4 @@ openmetadata/volumes/csv/**
 !openmetadata/volumes/csv/.gitkeep
 openmetadata/volumes/parquet/**
 !openmetadata/volumes/parquet/.gitkeep
+/.vs
